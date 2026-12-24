@@ -17,7 +17,7 @@ from app.services.answer_service import NO_ANSWER_MESSAGE
 from app.services.bm25_service import search_chunks_with_bm25
 from app.services.embedding_service import embed_query
 from app.services.fusion_service import FusionInputResult, fuse_search_results
-from app.services.llm_service import generate_answer
+from app.services.llm_service import fit_sources_to_provider, generate_answer
 from app.services.qdrant_service import search_similar_chunks
 from app.services.reranker_service import rerank_fused_results
 
@@ -462,14 +462,18 @@ def answer_question(
             duration_ms=round(rerank_duration_ms, 2),
         )
 
-        primary_sources = build_answer_sources_from_reranked_results(
-            reranked_results[:answer_request.top_k]
+        primary_sources = fit_sources_to_provider(
+            build_answer_sources_from_reranked_results(
+                reranked_results[:answer_request.top_k]
+            )
         )
 
-        keyword_fallback_sources = build_answer_sources_from_keyword_matches(
-            keyword_matches=keyword_matches,
-            user_id=current_user.id,
-            limit=max(answer_request.top_k, 5),
+        keyword_fallback_sources = fit_sources_to_provider(
+            build_answer_sources_from_keyword_matches(
+                keyword_matches=keyword_matches,
+                user_id=current_user.id,
+                limit=max(answer_request.top_k, 5),
+            )
         )
 
         if not primary_sources and not keyword_fallback_sources:
@@ -538,13 +542,15 @@ def answer_question(
             reranked_results
         )
 
-        merged_fallback_sources = merge_answer_sources(
-            source_groups=[
-                primary_sources,
-                keyword_fallback_sources,
-                reranked_fallback_sources,
-            ],
-            max_sources=max(answer_request.top_k * 2, 10),
+        merged_fallback_sources = fit_sources_to_provider(
+            merge_answer_sources(
+                source_groups=[
+                    primary_sources,
+                    keyword_fallback_sources,
+                    reranked_fallback_sources,
+                ],
+                max_sources=max(answer_request.top_k * 2, 10),
+            )
         )
 
         fallback_llm_start_time = time.perf_counter()

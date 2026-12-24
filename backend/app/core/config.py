@@ -29,6 +29,12 @@ class Settings(BaseSettings):
     mistral_model: str = "mistral-small-latest"
     mistral_api_url: str = "https://api.mistral.ai/v1/chat/completions"
 
+    groq_api_key: str = ""
+    groq_model: str = "openai/gpt-oss-120b"
+    groq_api_url: str = "https://api.groq.com/openai/v1/chat/completions"
+    # Groq's free plan allows 8,000 tokens a minute, question and answer included
+    groq_max_context_characters: int = 18000
+
     answer_min_score: float = 0.55
 
     reranker_provider: str = "local"

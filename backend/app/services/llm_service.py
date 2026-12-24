@@ -1,3 +1,5 @@
+import time
+
 import httpx
 
 from app.core.config import settings
@@ -7,6 +9,10 @@ from app.services.answer_service import (
     build_context_from_sources,
     build_grounded_draft_answer,
 )
+
+
+MAX_RATE_LIMIT_RETRIES = 3
+MAX_RATE_LIMIT_WAIT_SECONDS = 65.0
 
 
 def build_rag_prompt(
@@ -41,11 +47,36 @@ Answer:
 """.strip()
 
 
-def is_mistral_configured() -> bool:
-    return (
-        settings.llm_provider.lower() == "mistral"
-        and bool(settings.mistral_api_key.strip())
-    )
+def get_provider() -> str:
+    return settings.llm_provider.lower().strip()
+
+
+def is_llm_configured() -> bool:
+    api_keys = {
+        "mistral": settings.mistral_api_key,
+        "groq": settings.groq_api_key,
+    }
+
+    return bool(api_keys.get(get_provider(), "").strip())
+
+
+def fit_sources_to_provider(sources: list[AnswerSource]) -> list[AnswerSource]:
+    """Keep the best sources that fit in one request. Only Groq needs a limit."""
+    if get_provider() != "groq":
+        return sources
+
+    kept: list[AnswerSource] = []
+    used_characters = 0
+
+    for source in sources:
+        used_characters += len(source.text)
+
+        if kept and used_characters > settings.groq_max_context_characters:
+            break
+
+        kept.append(source)
+
+    return kept
 
 
 def generate_answer(
@@ -55,65 +86,97 @@ def generate_answer(
     if not sources:
         return NO_ANSWER_MESSAGE
 
-    if not is_mistral_configured():
+    if not is_llm_configured():
         return build_grounded_draft_answer(
             question=question,
             sources=sources,
         )
 
-    return generate_answer_with_mistral(
+    messages = build_messages(
         question=question,
-        sources=sources,
+        sources=fit_sources_to_provider(sources),
+    )
+
+    if get_provider() == "groq":
+        return request_chat_completion(
+            url=settings.groq_api_url,
+            api_key=settings.groq_api_key,
+            payload={
+                "model": settings.groq_model,
+                "messages": messages,
+                "temperature": 0.1,
+                # This limit also counts the tokens the model uses to think
+                "max_completion_tokens": 1200,
+                "reasoning_effort": "low",
+                "include_reasoning": False,
+            },
+        )
+
+    return request_chat_completion(
+        url=settings.mistral_api_url,
+        api_key=settings.mistral_api_key,
+        payload={
+            "model": settings.mistral_model,
+            "messages": messages,
+            "temperature": 0.1,
+            "max_tokens": 500,
+        },
     )
 
 
-def generate_answer_with_mistral(
+def build_messages(
     question: str,
     sources: list[AnswerSource],
-) -> str:
-    prompt = build_rag_prompt(
-        question=question,
-        sources=sources,
-    )
+) -> list[dict[str, str]]:
+    return [
+        {
+            "role": "system",
+            "content": (
+                "You are a strict grounded RAG assistant. "
+                "Answer only from the provided document context. "
+                "The context may be in a different language than the question. "
+                "If the answer is present in another language, translate the meaning and answer. "
+                "Negative evidence is valid evidence. "
+                "Do not refuse only because the wording or language differs. "
+                f"If the answer is genuinely absent, return exactly: {NO_ANSWER_MESSAGE}"
+            ),
+        },
+        {
+            "role": "user",
+            "content": build_rag_prompt(
+                question=question,
+                sources=sources,
+            ),
+        },
+    ]
 
+
+def request_chat_completion(
+    url: str,
+    api_key: str,
+    payload: dict,
+) -> str:
+    """Call a chat API. When it answers "too many requests", wait as told and retry."""
     headers = {
-        "Authorization": f"Bearer {settings.mistral_api_key}",
+        "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
     }
 
-    payload = {
-        "model": settings.mistral_model,
-        "messages": [
-            {
-                "role": "system",
-                "content": (
-                    "You are a strict grounded RAG assistant. "
-                    "Answer only from the provided document context. "
-                    "The context may be in a different language than the question. "
-                    "If the answer is present in another language, translate the meaning and answer. "
-                    "Negative evidence is valid evidence. "
-                    "Do not refuse only because the wording or language differs. "
-                    f"If the answer is genuinely absent, return exactly: {NO_ANSWER_MESSAGE}"
-                ),
-            },
-            {
-                "role": "user",
-                "content": prompt,
-            },
-        ],
-        "temperature": 0.1,
-        "max_tokens": 500,
-    }
-
     with httpx.Client(timeout=60) as client:
-        response = client.post(
-            settings.mistral_api_url,
-            headers=headers,
-            json=payload,
-        )
+        for attempt in range(MAX_RATE_LIMIT_RETRIES + 1):
+            response = client.post(url, headers=headers, json=payload)
+
+            if response.status_code != 429 or attempt == MAX_RATE_LIMIT_RETRIES:
+                break
+
+            wait_seconds = float(response.headers.get("retry-after", 10))
+
+            # A long wait means the daily limit is used up, so waiting does not help
+            if wait_seconds > MAX_RATE_LIMIT_WAIT_SECONDS:
+                break
+
+            time.sleep(wait_seconds)
 
     response.raise_for_status()
 
-    response_data = response.json()
-
-    return response_data["choices"][0]["message"]["content"].strip()
+    return response.json()["choices"][0]["message"]["content"].strip()
