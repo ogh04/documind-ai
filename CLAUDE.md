@@ -59,8 +59,17 @@ python scripts/evaluate_pfe.py --name baseline
 ## Known problems, not fixed yet
 
 - Mistral refuses requests (402) until the account has an active plan. Seen on 24 December 2026.
-- The reranking model takes about 50 seconds per question on this PC. `--mode hybrid` measures search without it.
+- The reranking model makes a search take about 9 seconds instead of 0.3 on this PC (about 50 for the first one after a restart).
 - Text is cut every 500 words, without looking at sections or sentences.
 - Processing a document twice leaves its old vectors in Qdrant.
 - The Documents and Dashboard pages of the website are unfinished.
 - There is no Airflow yet.
+
+## Measured on 24 December 2026 (15 articles, 21 questions with an answer, 5 results per question)
+
+| Search | Right article | Right page | Right page is the first result | Time |
+|---|---|---|---|---|
+| Without reranking | 21 | 20 | 12 | 0.3 s |
+| With reranking | 21 | 20 | 15 | 9.1 s |
+
+The questions are easy: most name the authors or the method. Add harder ones before choosing methods.
