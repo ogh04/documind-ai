@@ -7,6 +7,9 @@ source of each claim. Omar must be able to explain every part in an interview.
 Plan (diagram, methods, roadmap 24 December 2026 to 13 January 2027):
 https://claude.ai/artifact/KB4uxKGHxC8ycRPAxA1oj2
 
+Professional roadmap, steps 0 to 9 until 31 January 2027: `docs/ROADMAP_PRO.md`. Its dates replace the 3-week
+ones once Omar says yes to it. What is still missing for the PFE: `docs/README_PFE_ASSISTANT.md`.
+
 ## How to work with Omar
 
 - Write in short, simple English.
