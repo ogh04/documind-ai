@@ -15,3 +15,6 @@ backend/uploads/
 uploads/
 
 *.log
+
+# PFE articles and their catalogue stay on this computer
+data/

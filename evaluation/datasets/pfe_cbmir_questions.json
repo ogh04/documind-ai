@@ -1,0 +1,397 @@
+[
+  {
+    "id": "pfe_001",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "easy",
+    "question": "How many images and pathologies did Denner et al. use to benchmark foundation models for radiology image retrieval?",
+    "expected_answer": "1.6 million 2D radiological images, across four modalities and 161 pathologies.",
+    "expected_sources": [
+      {
+        "filename": "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        "page": 1,
+        "evidence": "four modalities and 161 pathologies"
+      }
+    ],
+    "expected_source_filename": "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_002",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "easy",
+    "question": "Which model did Denner et al. find highly effective for radiology retrieval, and what was its best P@1?",
+    "expected_answer": "BiomedCLIP, a weakly-supervised model, with a P@1 of up to 0.594.",
+    "expected_sources": [
+      {
+        "filename": "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        "page": 1,
+        "evidence": "P@1 of up to 0.594"
+      }
+    ],
+    "expected_source_filename": "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_003",
+    "language": "en",
+    "type": "reasoning",
+    "difficulty": "medium",
+    "question": "In the study by Denner et al., does adding more images per class to the index always improve retrieval?",
+    "expected_answer": "No. It helps up to about 1000 samples per class; beyond that, results do not improve significantly.",
+    "expected_sources": [
+      {
+        "filename": "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        "page": 7,
+        "evidence": "beyond 1000 samples"
+      }
+    ],
+    "expected_source_filename": "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+    "expected_page": 7
+  },
+  {
+    "id": "pfe_004",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "easy",
+    "question": "What are the three retrieval modes in the 3D radiology benchmark by Khun Jush et al.?",
+    "expected_answer": "Full-Scan Retrieval, Targeted-Region Retrieval and Precise-Localization Retrieval.",
+    "expected_sources": [
+      {
+        "filename": "Khun Jush et al. - 2025 - Content-Based Image Retrieval for Multi-Class Volumetric Radiology Images A Benchmark Study.pdf",
+        "page": 1,
+        "evidence": "Precise-Localization Retrieval"
+      }
+    ],
+    "expected_source_filename": "Khun Jush et al. - 2025 - Content-Based Image Retrieval for Multi-Class Volumetric Radiology Images A Benchmark Study.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_005",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "medium",
+    "question": "Which indexing method did Khun Jush et al. choose, and which method had it been compared with?",
+    "expected_answer": "HNSW (Hierarchical Navigable Small World), compared with LSH (Locality Sensitive Hashing).",
+    "expected_sources": [
+      {
+        "filename": "Khun Jush et al. - 2025 - Content-Based Image Retrieval for Multi-Class Volumetric Radiology Images A Benchmark Study.pdf",
+        "page": 4,
+        "evidence": "HNSW indexing was chosen as the indexing method"
+      }
+    ],
+    "expected_source_filename": "Khun Jush et al. - 2025 - Content-Based Image Retrieval for Multi-Class Volumetric Radiology Images A Benchmark Study.pdf",
+    "expected_page": 4
+  },
+  {
+    "id": "pfe_006",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "easy",
+    "question": "What is OPHash designed to capture that conventional pairwise hashing methods do not?",
+    "expected_answer": "Semantic similarity of the organ and the pathology at the same time, not only one of them.",
+    "expected_sources": [
+      {
+        "filename": "Manna et al. - 2025 - OPHash learning of organ and pathology context-sensitive hashing for medical image retrieval.pdf",
+        "page": 1,
+        "evidence": "but not on both simultaneously"
+      }
+    ],
+    "expected_source_filename": "Manna et al. - 2025 - OPHash learning of organ and pathology context-sensitive hashing for medical image retrieval.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_007",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "hard",
+    "question": "What gain in mAP@100 does OPHash get on Dataset I when a classification loss is added, compared with BL3?",
+    "expected_answer": "14% higher mAP@100, which is 14 points (0.4135 to 0.5555 in Table 6), and 12% higher nDCG@100.",
+    "expected_sources": [
+      {
+        "filename": "Manna et al. - 2025 - OPHash learning of organ and pathology context-sensitive hashing for medical image retrieval.pdf",
+        "page": 11,
+        "evidence": "14% higher mAP@100"
+      }
+    ],
+    "expected_source_filename": "Manna et al. - 2025 - OPHash learning of organ and pathology context-sensitive hashing for medical image retrieval.pdf",
+    "expected_page": 11
+  },
+  {
+    "id": "pfe_008",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "medium",
+    "question": "Which loss did Rumberger et al. use to finetune the vision transformer in their orbital MRI retrieval tool?",
+    "expected_answer": "The ArcFace loss.",
+    "expected_sources": [
+      {
+        "filename": "Rumberger et al. - 2025 - Content-based image retrieval assists radiologists in diagnosing eye and orbital mass lesions in MRI.pdf",
+        "page": 2,
+        "evidence": "ArcFace loss"
+      }
+    ],
+    "expected_source_filename": "Rumberger et al. - 2025 - Content-based image retrieval assists radiologists in diagnosing eye and orbital mass lesions in MRI.pdf",
+    "expected_page": 2
+  },
+  {
+    "id": "pfe_009",
+    "language": "en",
+    "type": "comparison",
+    "difficulty": "hard",
+    "question": "Did image retrieval reduce reading time for radiologists in the studies on orbital MRI and on interstitial lung disease?",
+    "expected_answer": "Orbital MRI: yes with the CBIR tool alone (334 s to 236 s), but time increased when it was combined with the usual reference tools (396 s). Interstitial lung disease: reading time decreased (104 s to 54 s, and 88.5 s to 70 s), but time for research increased.",
+    "expected_sources": [
+      {
+        "filename": "Rumberger et al. - 2025 - Content-based image retrieval assists radiologists in diagnosing eye and orbital mass lesions in MRI.pdf",
+        "page": 1,
+        "evidence": "334 s vs. 236 s"
+      },
+      {
+        "filename": "Böttcher et al. - 2025 - Evaluation of a content-based image retrieval system for radiologists in high-resolution CT of inter.pdf",
+        "page": 1,
+        "evidence": "104 s versus 54 s"
+      }
+    ],
+    "expected_source_filename": "Rumberger et al. - 2025 - Content-based image retrieval assists radiologists in diagnosing eye and orbital mass lesions in MRI.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_010",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "easy",
+    "question": "Which four histopathology slide search engines did Shang et al. evaluate?",
+    "expected_answer": "Yottixel, SISH, RetCCL and HSHR.",
+    "expected_sources": [
+      {
+        "filename": "Shang et al. - 2024 - Histopathology Slide Indexing and Search Are We There Yet.pdf",
+        "page": 1,
+        "evidence": "Yottixel, SISH, RetCCL, and HSHR"
+      }
+    ],
+    "expected_source_filename": "Shang et al. - 2024 - Histopathology Slide Indexing and Search Are We There Yet.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_011",
+    "language": "en",
+    "type": "reasoning",
+    "difficulty": "medium",
+    "question": "Did Shang et al. conclude that histopathology search engines are ready for clinical use?",
+    "expected_answer": "No. Standard metrics were high, but results on real patient cases were still less than ideal for clinical use.",
+    "expected_sources": [
+      {
+        "filename": "Shang et al. - 2024 - Histopathology Slide Indexing and Search Are We There Yet.pdf",
+        "page": 1,
+        "evidence": "less than ideal for clinical use"
+      }
+    ],
+    "expected_source_filename": "Shang et al. - 2024 - Histopathology Slide Indexing and Search Are We There Yet.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_012",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "medium",
+    "question": "How does Yottixel represent a whole slide image in a compact way?",
+    "expected_answer": "As a mosaic of patches converted into a small number of barcodes, called a \"Bunch of Barcodes\" (BoB).",
+    "expected_sources": [
+      {
+        "filename": "Kalra et al. - 2019 - Yottixel -- An Image Search Engine for Large Archives of Histopathology Whole Slide Images.pdf",
+        "page": 1,
+        "evidence": "mosaic of patches"
+      }
+    ],
+    "expected_source_filename": "Kalra et al. - 2019 - Yottixel -- An Image Search Engine for Large Archives of Histopathology Whole Slide Images.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_013",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "easy",
+    "question": "How many images does the ROCOv2 dataset contain, and how many were added since the 2018 version?",
+    "expected_answer": "79,789 images, with 35,705 new images added since 2018.",
+    "expected_sources": [
+      {
+        "filename": "Rückert et al. - 2024 - ROCOv2 Radiology Objects in COntext Version 2, an Updated Multimodal Image Dataset.pdf",
+        "page": 1,
+        "evidence": "79,789 images"
+      }
+    ],
+    "expected_source_filename": "Rückert et al. - 2024 - ROCOv2 Radiology Objects in COntext Version 2, an Updated Multimodal Image Dataset.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_014",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "easy",
+    "question": "What does the BIMCV-R dataset contain?",
+    "expected_answer": "8,069 3D CT volumes, more than 2 million slices, paired with their radiology reports.",
+    "expected_sources": [
+      {
+        "filename": "Chen et al. - 2024 - BIMCV-R A Landmark Dataset for 3D CT Text-Image Retrieval.pdf",
+        "page": 1,
+        "evidence": "8,069 3D CT volumes"
+      }
+    ],
+    "expected_source_filename": "Chen et al. - 2024 - BIMCV-R A Landmark Dataset for 3D CT Text-Image Retrieval.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_015",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "medium",
+    "question": "How long did Johnson et al. need to build a k-NN graph connecting 1 billion vectors, and on what hardware?",
+    "expected_answer": "Less than 12 hours on 4 Maxwell Titan X GPUs.",
+    "expected_sources": [
+      {
+        "filename": "Johnson et al. - 2017 - Billion-scale similarity search with GPUs.pdf",
+        "page": 1,
+        "evidence": "less than 12 hours on 4 Maxwell Titan X GPUs"
+      }
+    ],
+    "expected_source_filename": "Johnson et al. - 2017 - Billion-scale similarity search with GPUs.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_016",
+    "language": "en",
+    "type": "reasoning",
+    "difficulty": "medium",
+    "question": "Can M3Ret retrieve MRI images even though it never saw MRI during pretraining?",
+    "expected_answer": "Yes. The paper reports that it generalizes to unseen MRI tasks although no MRI was used in pretraining.",
+    "expected_sources": [
+      {
+        "filename": "Liu et al. - 2025 - M3Ret Unleashing Zero-shot Multimodal Medical Image Retrieval via Self-Supervision.pdf",
+        "page": 1,
+        "evidence": "despite never observing MRI during pretraining"
+      }
+    ],
+    "expected_source_filename": "Liu et al. - 2025 - M3Ret Unleashing Zero-shot Multimodal Medical Image Retrieval via Self-Supervision.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_017",
+    "language": "en",
+    "type": "comparison",
+    "difficulty": "hard",
+    "question": "What two limitations of deep CBIR for CT liver images do Wickstrøm et al. address, and how?",
+    "expected_answer": "Dependence on labeled data, addressed with self-supervised learning that uses domain knowledge; and lack of transparency, addressed with an explainability analysis of the learned representations.",
+    "expected_sources": [
+      {
+        "filename": "Wickstrøm et al. - 2022 - A clinically motivated self-supervised approach for content-based image retrieval of CT liver images.pdf",
+        "page": 1,
+        "evidence": "heavily reliant on labeled data"
+      }
+    ],
+    "expected_source_filename": "Wickstrøm et al. - 2022 - A clinically motivated self-supervised approach for content-based image retrieval of CT liver images.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_018",
+    "language": "en",
+    "type": "fact",
+    "difficulty": "medium",
+    "question": "How does FedCBMIR train a model without hospitals sharing their images?",
+    "expected_answer": "It uses federated learning: an unsupervised feature extractor is sent to the collaborating centers and trained there, without sharing the datasets.",
+    "expected_sources": [
+      {
+        "filename": "Tabatabaei et al. - 2023 - WWFedCBMIR World-Wide Federated Content-Based Medical Image Retrieval.pdf",
+        "page": 1,
+        "evidence": "without sharing the data set"
+      }
+    ],
+    "expected_source_filename": "Tabatabaei et al. - 2023 - WWFedCBMIR World-Wide Federated Content-Based Medical Image Retrieval.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_019",
+    "language": "fr",
+    "type": "cross_language",
+    "difficulty": "medium",
+    "question": "Quelles conditions médicales Silva et al. ont-ils utilisées pour évaluer leur système de recherche d'images ?",
+    "expected_answer": "L'épanchement pleural (pleural effusion) et la pneumonie (potentielle), sur des radiographies thoraciques MIMIC-CXR-JPG.",
+    "expected_sources": [
+      {
+        "filename": "Silva et al. - 2022 - Computer-aided diagnosis through medical image retrieval in radiology.pdf",
+        "page": 1,
+        "evidence": "pleural effusion and (potential) pneumonia"
+      }
+    ],
+    "expected_source_filename": "Silva et al. - 2022 - Computer-aided diagnosis through medical image retrieval in radiology.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_020",
+    "language": "fr",
+    "type": "fact",
+    "difficulty": "easy",
+    "question": "Quelle structure de données le système REQUIT utilise-t-il pour représenter les images ?",
+    "expected_answer": "Un arbre quaternaire par image ; la base est stockée dans un arbre quaternaire générique.",
+    "expected_sources": [
+      {
+        "filename": "Abed et Zaoui - Système D’Indexation et de Recherche d’Images par le contenu.pdf",
+        "page": 1,
+        "evidence": "arbre quaternaire générique"
+      }
+    ],
+    "expected_source_filename": "Abed et Zaoui - Système D’Indexation et de Recherche d’Images par le contenu.pdf",
+    "expected_page": 1
+  },
+  {
+    "id": "pfe_021",
+    "language": "en",
+    "type": "cross_language",
+    "difficulty": "hard",
+    "question": "In the REQUIT system, what is the difference between the T distance and the Q distance?",
+    "expected_answer": "T compares only the structure of the quadtrees; Q compares the structure and also the values of the nodes.",
+    "expected_sources": [
+      {
+        "filename": "Abed et Zaoui - Système D’Indexation et de Recherche d’Images par le contenu.pdf",
+        "page": 8,
+        "evidence": "des valeurs de leurs nœuds"
+      }
+    ],
+    "expected_source_filename": "Abed et Zaoui - Système D’Indexation et de Recherche d’Images par le contenu.pdf",
+    "expected_page": 8
+  },
+  {
+    "id": "pfe_022",
+    "language": "en",
+    "type": "negative",
+    "difficulty": "medium",
+    "question": "What mAP does OPHash achieve on the CBIS-DDSM mammography dataset?",
+    "expected_answer": "I cannot find this information in the provided document.",
+    "expected_sources": [],
+    "expected_source_filename": null,
+    "expected_page": null
+  },
+  {
+    "id": "pfe_023",
+    "language": "en",
+    "type": "negative",
+    "difficulty": "medium",
+    "question": "How much does a commercial licence of Yottixel cost per year?",
+    "expected_answer": "I cannot find this information in the provided document.",
+    "expected_sources": [],
+    "expected_source_filename": null,
+    "expected_page": null
+  },
+  {
+    "id": "pfe_024",
+    "language": "fr",
+    "type": "negative",
+    "difficulty": "medium",
+    "question": "Quel article évalue la recherche d'images par le contenu sur des radiographies de chevaux ?",
+    "expected_answer": "I cannot find this information in the provided document.",
+    "expected_sources": [],
+    "expected_source_filename": null,
+    "expected_page": null
+  }
+]
