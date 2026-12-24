@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import time
 
 from pfe_client import ROOT, DocuMindClient
 
 ARTICLES = ROOT / "data" / "articles"
 MANIFEST = ROOT / "data" / "loaded.json"
+MIN_FREE_GB = 3.2
 QUESTIONS = ROOT / "evaluation" / "datasets" / "pfe_cbmir_questions.json"
 
 
@@ -36,6 +38,10 @@ def main() -> None:
     for number, name in enumerate(names, start=1):
         if name in loaded:
             continue
+        free_gb = shutil.disk_usage(ROOT).free / 1024**3
+        if free_gb < MIN_FREE_GB:
+            print(f"Stopped: only {free_gb:.1f} GB of disk space left. Free some space and run this again.")
+            break
         start = time.perf_counter()
         try:
             content = (ARTICLES / name).read_bytes()

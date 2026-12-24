@@ -1,0 +1,130 @@
+{
+  "pfe_001": {
+    "question": "How many images and pathologies did Denner et al. use to benchmark foundation models for radiology image retrieval?",
+    "type": "fact",
+    "expected": "1.6 million 2D radiological images, across four modalities and 161 pathologies.",
+    "answer": null,
+    "sources": [
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        4
+      ],
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        1
+      ],
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        3
+      ],
+      [
+        "Mahbod et al. - 2025 - Evaluating pre-trained convolutional neural networks and foundation models as feature extractors for.pdf",
+        2
+      ],
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        2
+      ]
+    ],
+    "file_found": true,
+    "page_found": true,
+    "refusal_ok": null,
+    "seconds": 49.8
+  },
+  "pfe_002": {
+    "question": "Which model did Denner et al. find highly effective for radiology retrieval, and what was its best P@1?",
+    "type": "fact",
+    "expected": "BiomedCLIP, a weakly-supervised model, with a P@1 of up to 0.594.",
+    "answer": null,
+    "sources": [
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        1
+      ],
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        2
+      ],
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        4
+      ],
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        3
+      ],
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        1
+      ]
+    ],
+    "file_found": true,
+    "page_found": true,
+    "refusal_ok": null,
+    "seconds": 49.6
+  },
+  "pfe_003": {
+    "question": "In the study by Denner et al., does adding more images per class to the index always improve retrieval?",
+    "type": "reasoning",
+    "expected": "No. It helps up to about 1000 samples per class; beyond that, results do not improve significantly.",
+    "answer": null,
+    "sources": [
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        7
+      ],
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        6
+      ],
+      [
+        "Rahima - 1955 - Techniques d’Optimisation et d’Apprentissage pour la Recherche de l’Image par le Contenu Visuel.pdf",
+        37
+      ],
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        9
+      ],
+      [
+        "Denner et al. - 2025 - Leveraging foundation models for content-based image retrieval in radiology.pdf",
+        8
+      ]
+    ],
+    "file_found": true,
+    "page_found": true,
+    "refusal_ok": null,
+    "seconds": 51.8
+  },
+  "pfe_004": {
+    "question": "What are the three retrieval modes in the 3D radiology benchmark by Khun Jush et al.?",
+    "type": "fact",
+    "expected": "Full-Scan Retrieval, Targeted-Region Retrieval and Precise-Localization Retrieval.",
+    "answer": null,
+    "sources": [
+      [
+        "Khun Jush et al. - 2025 - Content-Based Image Retrieval for Multi-Class Volumetric Radiology Images A Benchmark Study.pdf",
+        1
+      ],
+      [
+        "Khun Jush et al. - 2025 - Content-Based Image Retrieval for Multi-Class Volumetric Radiology Images A Benchmark Study.pdf",
+        4
+      ],
+      [
+        "Khun Jush et al. - 2025 - Content-Based Image Retrieval for Multi-Class Volumetric Radiology Images A Benchmark Study.pdf",
+        2
+      ],
+      [
+        "Khun Jush et al. - 2025 - Content-Based Image Retrieval for Multi-Class Volumetric Radiology Images A Benchmark Study.pdf",
+        5
+      ],
+      [
+        "Khun Jush et al. - 2025 - Content-Based Image Retrieval for Multi-Class Volumetric Radiology Images A Benchmark Study.pdf",
+        2
+      ]
+    ],
+    "file_found": true,
+    "page_found": true,
+    "refusal_ok": null,
+    "seconds": 53.0
+  }
+}

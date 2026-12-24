@@ -4,7 +4,7 @@ python scripts/evaluate_pfe.py [--name baseline] [--mode answer|rerank|hybrid] [
 
 Modes: "answer" is the full app. The other two measure only the search, without an AI provider:
 "rerank" is the search with the reranking model, "hybrid" is without it. "rerank" compares
-RERANKER_CANDIDATE_LIMIT text pieces (10 in .env), while the real answers always compare 50.
+--candidates text pieces (50, like the real answers).
 
 file_found / page_found: an expected article / article page is among the returned sources.
 refusal_ok: "negative" questions are refused and the others are not.
@@ -27,6 +27,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--name", default="baseline")
     parser.add_argument("--mode", choices=["answer", "rerank", "hybrid"], default="answer")
+    parser.add_argument("--candidates", type=int, default=50)
     parser.add_argument("--only")
     args = parser.parse_args()
 
@@ -42,6 +43,8 @@ def main() -> None:
             continue
         start = time.perf_counter()
         body = {"question": item["question"], "top_k": 5}
+        if args.mode == "rerank":
+            body["candidate_limit"] = args.candidates
         if args.mode == "answer":
             reply = client.post("/answer", json=body)
             answer, sources = reply["answer"], reply["sources"]
