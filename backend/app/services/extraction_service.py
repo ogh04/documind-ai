@@ -23,7 +23,8 @@ def extract_text_from_pdf(file_path: str) -> str:
 
     with fitz.open(file_path) as pdf_document:
         for page_index, page in enumerate(pdf_document, start=1):
-            page_text = page.get_text("text").strip()
+            # PostgreSQL refuses NUL characters, which some PDFs contain
+            page_text = page.get_text("text").replace("\x00", "").strip()
 
             if page_text:
                 text_parts.append(

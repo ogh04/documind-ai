@@ -695,6 +695,7 @@ def process_document(
         raise
 
     except Exception:
+        db.rollback()
         document.status = DOCUMENT_STATUS_FAILED
         db.commit()
 

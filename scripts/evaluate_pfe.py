@@ -1,6 +1,9 @@
 """Ask the PFE test questions and measure the answers.
 
-python scripts/evaluate_pfe.py [--name baseline] [--only pfe_001,pfe_002]
+python scripts/evaluate_pfe.py [--name baseline] [--mode answer|rerank|hybrid] [--only pfe_001,pfe_002]
+
+Modes: "answer" is the full app with Mistral. The other two measure only the search, without Mistral:
+"rerank" is the search the app uses, "hybrid" is the same search without the reranking model.
 
 file_found / page_found: an expected article / article page is among the returned sources.
 refusal_ok: "negative" questions are refused and the others are not.
@@ -22,6 +25,7 @@ REFUSAL = "I cannot find this information"
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--name", default="baseline")
+    parser.add_argument("--mode", choices=["answer", "rerank", "hybrid"], default="answer")
     parser.add_argument("--only")
     args = parser.parse_args()
 
@@ -36,19 +40,26 @@ def main() -> None:
         if item["id"] in results:
             continue
         start = time.perf_counter()
-        reply = client.post("/answer", json={"question": item["question"], "top_k": 5})
-        returned = [(source["source_filename"], source["page_number"]) for source in reply["sources"]]
+        body = {"question": item["question"], "top_k": 5}
+        if args.mode == "answer":
+            reply = client.post("/answer", json=body)
+            answer, sources = reply["answer"], reply["sources"]
+        else:
+            answer, sources = None, client.post(f"/{args.mode}-search", json=body)["results"]
+        returned = [(source["source_filename"], source["page_number"]) for source in sources]
         expected = [(source["filename"], source["page"]) for source in item["expected_sources"]]
-        refused = REFUSAL in reply["answer"]
+        refusal_ok = None
+        if answer is not None:
+            refusal_ok = (REFUSAL in answer) == (item["type"] == "negative")
         results[item["id"]] = {
             "question": item["question"],
             "type": item["type"],
             "expected": item["expected_answer"],
-            "answer": reply["answer"],
+            "answer": answer,
             "sources": returned,
             "file_found": all(name in [r[0] for r in returned] for name, _ in expected) if expected else None,
             "page_found": all(pair in returned for pair in expected) if expected else None,
-            "refusal_ok": refused == (item["type"] == "negative"),
+            "refusal_ok": refusal_ok,
             "seconds": round(time.perf_counter() - start, 1),
         }
         output.write_text(json.dumps(results, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -59,7 +70,8 @@ def main() -> None:
     rows = list(results.values())
     for key in ("file_found", "page_found", "refusal_ok"):
         values = [row[key] for row in rows if row[key] is not None]
-        print(f"{key}: {sum(values)}/{len(values)}")
+        if values:
+            print(f"{key}: {sum(values)}/{len(values)}")
     print("mean seconds:", round(sum(row["seconds"] for row in rows) / len(rows), 1))
 
 
