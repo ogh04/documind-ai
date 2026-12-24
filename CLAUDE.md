@@ -30,7 +30,7 @@ https://claude.ai/artifact/KB4uxKGHxC8ycRPAxA1oj2
 ## Where things are
 
 - `backend/app/api/answer.py`: the full answer pipeline. Embed the question, search Qdrant (meaning)
-  and BM25 (words), fuse the two lists, rerank, then ask Mistral.
+  and BM25 (words), fuse the two lists, rerank, then ask the AI provider.
 - `backend/app/services/`: one file per step (extraction, chunking, embedding, qdrant, bm25, fusion,
   reranker, llm).
 - `frontend/`: Next.js website. Read `frontend/AGENTS.md` before changing it.
@@ -58,19 +58,32 @@ python scripts/evaluate_pfe.py --name baseline
 
 ## Known problems, not fixed yet
 
-- Mistral refuses requests (402, code 2314). Its Free mode has no API usage: the account needs pay-as-you-go
-  with prepaid credits, or a paid plan. Checked in Mistral's documentation on 24 December 2026.
-- The reranking model makes a search take about 9 seconds instead of 0.3 on this PC (about 50 for the first one after a restart).
+- Reranking takes about 38 of the 43 seconds of an answer on this PC. `answer.py` always compares 50 text
+  pieces and ignores `RERANKER_CANDIDATE_LIMIT` (10 in `.env`).
+- A French question can get an English answer.
+- Sources are listed under the answer, but not linked to each claim.
 - Text is cut every 500 words, without looking at sections or sentences.
 - Processing a document twice leaves its old vectors in Qdrant.
 - The Documents and Dashboard pages of the website are unfinished.
 - There is no Airflow yet.
 
-## Measured on 24 December 2026 (15 articles, 21 questions with an answer, 5 results per question)
+## AI provider
 
-| Search | Right article | Right page | Right page is the first result | Time |
+`LLM_PROVIDER` in `.env` is `groq` or `mistral`. Omar chose Groq on 24 December 2026 because it is free.
+- Groq free limits for `openai/gpt-oss-120b`: 10 requests and 8,000 tokens a minute, 100 requests and 200,000
+  tokens a day. That is about 35 to 40 questions a day. `llm_service.py` keeps requests under the limit and waits when told.
+- Mistral's Free mode has no API usage (402, code 2314): it needs prepaid credit or a paid plan.
+
+## Measured on 24 December 2026 (15 articles, 24 questions, 5 results per question)
+
+| Search (21 questions with an answer) | Right article | Right page | Right page is first | Time |
 |---|---|---|---|---|
 | Without reranking | 21 | 20 | 12 | 0.3 s |
-| With reranking | 21 | 20 | 15 | 9.1 s |
+| Reranking 10 text pieces | 21 | 20 | 15 | 9.1 s |
+| Reranking 50 text pieces (used for answers) | 21 | 21 | 16 | about 38 s |
+
+Written answers with Groq, read and compared with the expected answers: 23 of 24 right, including the 3 "no answer"
+questions. Question 9 was incomplete: it left out that time went up in part of both studies. Question 19 was asked
+in French and answered in English.
 
 The questions are easy: most name the authors or the method. Add harder ones before choosing methods.

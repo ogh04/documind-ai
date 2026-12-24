@@ -3,7 +3,8 @@
 python scripts/evaluate_pfe.py [--name baseline] [--mode answer|rerank|hybrid] [--only pfe_001,pfe_002]
 
 Modes: "answer" is the full app. The other two measure only the search, without an AI provider:
-"rerank" is the search the app uses, "hybrid" is the same search without the reranking model.
+"rerank" is the search with the reranking model, "hybrid" is without it. "rerank" compares
+RERANKER_CANDIDATE_LIMIT text pieces (10 in .env), while the real answers always compare 50.
 
 file_found / page_found: an expected article / article page is among the returned sources.
 refusal_ok: "negative" questions are refused and the others are not.
