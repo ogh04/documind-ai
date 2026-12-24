@@ -58,7 +58,8 @@ python scripts/evaluate_pfe.py --name baseline
 
 ## Known problems, not fixed yet
 
-- Mistral refuses requests (402) until the account has an active plan. Seen on 24 December 2026.
+- Mistral refuses requests (402, code 2314). Its Free mode has no API usage: the account needs pay-as-you-go
+  with prepaid credits, or a paid plan. Checked in Mistral's documentation on 24 December 2026.
 - The reranking model makes a search take about 9 seconds instead of 0.3 on this PC (about 50 for the first one after a restart).
 - Text is cut every 500 words, without looking at sections or sentences.
 - Processing a document twice leaves its old vectors in Qdrant.
